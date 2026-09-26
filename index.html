@@ -67,6 +67,48 @@
   .mono { font-family: 'JetBrains Mono', monospace; }
 
   /* ---------- STAGE / ENVELOPE ---------- */
+  .secure-gate {
+    position: fixed;
+    inset: 0;
+    z-index: 500;
+    background: radial-gradient(120% 100% at 50% 30%, var(--navy-2), #050B1A 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    transition: opacity 0.5s ease, visibility 0.5s ease;
+  }
+  .secure-gate.gone { opacity: 0; visibility: hidden; pointer-events: none; }
+  .secure-panel {
+    width: min(340px, 100%);
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 16px;
+    padding: 28px 22px;
+    text-align: center;
+    box-shadow: 0 0 40px rgba(46,155,255,0.15);
+  }
+  .secure-head { color: #fff; font-size: 15px; letter-spacing: 0.04em; margin-bottom: 8px; }
+  .secure-sub { color: var(--cyan); font-size: 11px; letter-spacing: 0.03em; margin-bottom: 18px; }
+  .access-input {
+    width: 100%;
+    text-align: center;
+    letter-spacing: 0.5em;
+    font-size: 20px;
+    padding: 12px;
+    border-radius: 10px;
+    border: 1px solid rgba(255,255,255,0.25);
+    background: rgba(0,0,0,0.25);
+    color: #fff;
+  }
+  .access-input:focus { outline: none; border-color: var(--cyan); }
+  .access-msg { min-height: 18px; font-size: 12px; margin-top: 12px; }
+  .access-msg.ok { color: #4ADE80; }
+  .access-msg.err { color: #FF6B6B; }
+  .access-hint { color: rgba(255,255,255,0.35); font-size: 10px; margin-top: 14px; }
+  .secure-panel.shake { animation: shake-x 0.4s; }
+  @keyframes shake-x { 20%,60% { transform: translateX(-8px); } 40%,80% { transform: translateX(8px); } }
+
   .stage {
     position: relative;
     min-height: 100svh;
@@ -260,6 +302,57 @@
   .content.show { opacity: 1; transform: translateY(0); }
 
   /* Boarding pass */
+  /* Corner-bracket frame */
+  .framed {
+    position: relative;
+    padding: 16px;
+  }
+  .framed .corner {
+    position: absolute;
+    width: 24px;
+    height: 24px;
+    pointer-events: none;
+  }
+  .framed .corner.tl { top: 0; left: 0; border-top: 2px solid #fff; border-left: 2px solid #fff; border-radius: 6px 0 0 0; filter: drop-shadow(0 0 4px rgba(15,111,221,0.55)); }
+  .framed .corner.tr { top: 0; right: 0; border-top: 2px solid #fff; border-right: 2px solid #fff; border-radius: 0 6px 0 0; filter: drop-shadow(0 0 4px rgba(15,111,221,0.55)); }
+  .framed .corner.bl { bottom: 0; left: 0; border-bottom: 2px solid #fff; border-left: 2px solid #fff; border-radius: 0 0 0 6px; filter: drop-shadow(0 0 4px rgba(15,111,221,0.55)); }
+  .framed .corner.br { bottom: 0; right: 0; border-bottom: 2px solid #fff; border-right: 2px solid #fff; border-radius: 0 0 6px 0; filter: drop-shadow(0 0 4px rgba(15,111,221,0.55)); }
+  .framed.on-dark .corner.tl, .framed.on-dark .corner.tr,
+  .framed.on-dark .corner.bl, .framed.on-dark .corner.br { filter: drop-shadow(0 0 6px rgba(255,255,255,0.65)); }
+
+  .ascii-frame {
+    border: 1px solid var(--blue);
+    border-radius: 10px;
+    padding: 18px;
+  }
+  .frame-label {
+    position: absolute;
+    background: var(--bg);
+    color: var(--blue);
+    font-size: 10.5px;
+    letter-spacing: 0.03em;
+    padding: 0 7px;
+  }
+  .frame-label-top { top: -9px; left: 16px; }
+  .frame-label-bottom { bottom: -9px; right: 16px; }
+
+  .scan-line {
+    position: absolute;
+    left: 6%; right: 6%;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--cyan), transparent);
+    opacity: 0;
+    animation: scan-sweep 5s ease-in-out infinite;
+    pointer-events: none;
+  }
+  @keyframes scan-sweep {
+    0% { top: 6%; opacity: 0; }
+    8% { opacity: 0.9; }
+    45% { opacity: 0.9; }
+    55% { top: 94%; opacity: 0; }
+    100% { top: 94%; opacity: 0; }
+  }
+
   .pass {
     background: var(--card);
     border-radius: 20px;
@@ -269,13 +362,38 @@
     transition: opacity 0.7s ease, transform 0.25s ease;
     will-change: transform;
   }
+  .flash-overlay {
+    position: fixed;
+    inset: 0;
+    background: #fff;
+    opacity: 0;
+    pointer-events: none;
+    z-index: 999;
+    transition: opacity 0.15s ease;
+  }
+
   .pass-top {
+    position: relative;
+    overflow: hidden;
     background: linear-gradient(120deg, var(--navy), var(--blue));
     color: #fff;
     padding: 18px 22px;
     display: flex;
     align-items: center;
     justify-content: space-between;
+  }
+  .pass-top::after {
+    content: '';
+    position: absolute;
+    top: 0; left: -60%;
+    width: 55%; height: 100%;
+    background: linear-gradient(100deg, transparent, rgba(255,255,255,0.35), transparent);
+    animation: shimmer-sweep 4.5s ease-in-out infinite;
+  }
+  @keyframes shimmer-sweep {
+    0% { left: -60%; }
+    40% { left: 130%; }
+    100% { left: 130%; }
   }
   .pass-top .brand { font-size: 13px; letter-spacing: 0.03em; opacity: 0.9; }
   .pass-top .code { font-size: 13px; opacity: 0.8; }
@@ -320,6 +438,39 @@
     60% { transform: translate(-50%,-60%) scale(1); }
   }
 
+  .status-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 11px;
+    color: #16A34A;
+    background: rgba(22,163,74,0.1);
+    padding: 5px 10px;
+    border-radius: 6px;
+  }
+  .status-dot {
+    width: 7px; height: 7px;
+    border-radius: 50%;
+    background: #22C55E;
+    animation: status-pulse 2s infinite;
+  }
+  @keyframes status-pulse {
+    0% { box-shadow: 0 0 0 0 rgba(34,197,94,0.5); }
+    70% { box-shadow: 0 0 0 6px rgba(34,197,94,0); }
+    100% { box-shadow: 0 0 0 0 rgba(34,197,94,0); }
+  }
+
+  .content.show #passengerName {
+    animation: glitch-in 0.6s steps(2, end) 0.35s both;
+  }
+  @keyframes glitch-in {
+    0% { text-shadow: 2px 0 #FF3D71, -2px 0 #2E9BFF; transform: translateX(-2px); }
+    25% { text-shadow: -2px 0 #FF3D71, 2px 0 #2E9BFF; transform: translateX(2px); }
+    50% { text-shadow: 2px 0 #FF3D71, -2px 0 #2E9BFF; transform: translateX(-1px); }
+    75% { text-shadow: -1px 0 #FF3D71, 1px 0 #2E9BFF; transform: translateX(1px); }
+    100% { text-shadow: none; transform: translateX(0); }
+  }
+
   .congrats-badge {
     display: inline-flex;
     align-items: center;
@@ -338,6 +489,20 @@
   }
   .congrats-badge:active { transform: scale(0.94); }
   .congrats-badge.pop { animation: badge-pop 0.5s ease; }
+  .congrats-badge::after {
+    content: '';
+    position: absolute;
+    top: -3px; right: -3px;
+    width: 9px; height: 9px;
+    border-radius: 50%;
+    background: var(--blue);
+    animation: ping-dot 1.8s ease-out infinite;
+  }
+  @keyframes ping-dot {
+    0% { box-shadow: 0 0 0 0 rgba(15,111,221,0.55); }
+    70% { box-shadow: 0 0 0 8px rgba(15,111,221,0); }
+    100% { box-shadow: 0 0 0 0 rgba(15,111,221,0); }
+  }
   @keyframes badge-pop {
     0% { transform: scale(1); }
     35% { transform: scale(1.12); }
@@ -399,6 +564,33 @@
   .stub-note { font-size: 11px; color: var(--text-soft); text-align: right; max-width: 140px; }
 
   /* Details */
+  .detail-sub-grid {
+    display: flex;
+    gap: 20px;
+    margin-top: 4px;
+    flex-wrap: wrap;
+  }
+  .mini-label {
+    display: block;
+    font-size: 10px;
+    color: var(--text-soft);
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    margin-bottom: 2px;
+  }
+  .detail-sub-grid .val { font-size: 14px; }
+  .maps-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    margin-top: 8px;
+    font-size: 12.5px;
+    color: var(--blue);
+    text-decoration: none;
+    border-bottom: 1px dashed var(--blue);
+    padding-bottom: 1px;
+  }
+
   .section-title {
     font-size: 20px;
     font-weight: 700;
@@ -529,6 +721,105 @@
     z-index: 40;
   }
 
+  .terminal {
+    background: var(--navy);
+    border-radius: 14px;
+    overflow: hidden;
+    margin-top: 36px;
+    box-shadow: var(--shadow);
+  }
+  .terminal-bar {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 10px 14px;
+    background: rgba(255,255,255,0.06);
+  }
+  .terminal-bar .dot { width: 10px; height: 10px; border-radius: 50%; }
+  .terminal-bar .dot.r { background: #FF5F56; }
+  .terminal-bar .dot.y { background: #FFBD2E; }
+  .terminal-bar .dot.g { background: #27C93F; }
+  .terminal-title { margin-left: 8px; color: rgba(255,255,255,0.5); font-size: 12px; }
+  .terminal-body {
+    padding: 20px 18px 28px;
+    color: #BFE3FF;
+    font-size: 13.5px;
+    line-height: 1.75;
+    min-height: 110px;
+  }
+  .terminal-body .prompt { color: var(--cyan); margin-right: 6px; }
+  .terminal-body .prompt-line { color: var(--cyan); margin-bottom: 2px; }
+  .terminal-body .out-line { color: #BFE3FF; margin-bottom: 14px; padding-left: 4px; }
+  .terminal-cursor {
+    display: inline-block;
+    width: 7px;
+    height: 14px;
+    background: var(--cyan);
+    vertical-align: -2px;
+    animation: term-blink 1s step-end infinite;
+    margin-left: 2px;
+  }
+  @keyframes term-blink { 50% { opacity: 0; } }
+
+  .binary-strip {
+    overflow: hidden;
+    white-space: nowrap;
+    border-top: 1px dashed rgba(255,255,255,0.12);
+    padding: 10px 18px;
+    font-size: 10px;
+    color: rgba(255,255,255,0.28);
+  }
+  .binary-strip span {
+    display: inline-block;
+    animation: binary-scroll 22s linear infinite;
+  }
+  @keyframes binary-scroll {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    margin-top: 14px;
+  }
+  @media (min-width: 480px) {
+    .stats-grid { grid-template-columns: repeat(4, 1fr); }
+  }
+  .stat-card {
+    background: var(--navy);
+    border-radius: 14px;
+    padding: 18px 8px;
+    text-align: center;
+  }
+  .stat-num {
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--cyan);
+  }
+  .stat-label {
+    font-size: 9.5px;
+    color: rgba(255,255,255,0.62);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    margin-top: 5px;
+  }
+
+  .digital-ticket {
+    display: none;
+    margin-top: 16px;
+    background: var(--navy);
+    border-radius: 14px;
+    padding: 20px;
+    text-align: center;
+    color: #fff;
+  }
+  .digital-ticket.show { display: block; }
+  .digital-ticket .tick { color: #4ADE80; font-size: 13px; letter-spacing: 0.04em; margin-bottom: 10px; }
+  .digital-ticket .tid { color: var(--cyan); font-size: 18px; letter-spacing: 0.08em; margin: 8px 0; }
+  .digital-ticket .sub { color: rgba(255,255,255,0.6); font-size: 11px; }
+
   footer {
     text-align: center;
     margin-top: 50px;
@@ -538,6 +829,18 @@
 </style>
 </head>
 <body>
+<div class="flash-overlay" id="flashOverlay" aria-hidden="true"></div>
+
+<div class="secure-gate" id="secureGate">
+  <div class="secure-panel">
+    <div class="secure-head mono">🔒 SECURE INVITATION</div>
+    <div class="secure-sub mono">NHẬP MÃ TRUY CẬP ĐỂ MỞ THIỆP</div>
+    <input id="accessCodeInput" class="access-input mono" maxlength="8" inputmode="numeric" placeholder="_ _ _ _" autocomplete="off">
+    <button type="button" id="accessSubmit" class="submit-btn" style="margin-top:16px;">AUTHENTICATE</button>
+    <div id="accessMsg" class="access-msg mono"></div>
+    <div class="access-hint mono" id="accessHint">hãy thử nhập trước đã 😄</div>
+  </div>
+</div>
 
 <div class="stage" id="stage">
   <div class="grid-dots"></div>
@@ -568,18 +871,21 @@
   <div class="particles" id="particles" aria-hidden="true"></div>
   <div class="stage-eyebrow mono">THIỆP MỜI · LỄ TỐT NGHIỆP</div>
   <h1 class="stage-title">Nguyễn Quang Khánh</h1>
-  <p class="stage-sub">Công nghệ Thông tin · CMC University</p>
+  <p class="stage-sub">Công nghệ Thông tin · Chuyên ngành An toàn Thông tin · CMC University</p>
   <p class="stage-tagline">Khoảnh khắc trọng đại đã đến</p>
 
-  <div class="envelope-wrap" id="envelope" role="button" tabindex="0" aria-label="Mở thiệp mời">
-    <div class="envelope-body">
-      <div class="card-peek"><span>THIỆP MỜI TỐT NGHIỆP</span></div>
-      <div class="envelope-flap"></div>
-      <div class="seal">
-        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <path d="M12 3L2 8l10 5 8-4v6" stroke="#1E4FD8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
-          <path d="M6 10.5v4c0 1.4 2.7 3 6 3s6-1.6 6-3v-4" stroke="#1E4FD8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
-        </svg>
+  <div class="framed on-dark" style="padding:26px;">
+    <span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
+    <div class="envelope-wrap" id="envelope" role="button" tabindex="0" aria-label="Mở thiệp mời">
+      <div class="envelope-body">
+        <div class="card-peek"><span>THIỆP MỜI TỐT NGHIỆP</span></div>
+        <div class="envelope-flap"></div>
+        <div class="seal">
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12 3L2 8l10 5 8-4v6" stroke="#1E4FD8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M6 10.5v4c0 1.4 2.7 3 6 3s6-1.6 6-3v-4" stroke="#1E4FD8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
       </div>
     </div>
   </div>
@@ -588,10 +894,14 @@
 
 <main class="content" id="content">
 
-  <section class="pass reveal">
+  <div class="framed ascii-frame">
+    <span class="frame-label frame-label-top mono">CMC.IT // 2026</span>
+    <span class="frame-label frame-label-bottom mono">SYSTEM: ONLINE</span>
+    <span class="scan-line"></span>
+    <section class="pass reveal">
     <div class="pass-top">
-      <span class="brand mono">BOARDING PASS · GRADUATION</span>
-      <span class="code mono">CMC·IT·2026</span>
+      <span class="brand mono" style="position:relative;z-index:1;">BOARDING PASS · GRADUATION</span>
+      <span class="code mono" style="position:relative;z-index:1;">CMC·IT·2026</span>
     </div>
     <div class="pass-main">
       <div class="pass-route">
@@ -603,13 +913,16 @@
         <div class="route-point" style="text-align:right;">
           <div class="label">ĐẾN</div>
           <div class="val">Kỹ Sư CNTT</div>
+          <div class="mini-label" style="margin-top:2px;">Chuyên ngành: An toàn Thông tin</div>
         </div>
       </div>
 
-      <button type="button" class="congrats-badge" id="congratsBadge">🎉 Chúc mừng tân kỹ sư</button>
-      <span class="badge-hint">chạm vào để bắn pháo hoa</span>
+      <div style="display:flex; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:16px;">
+        <button type="button" class="congrats-badge" id="congratsBadge">🎉 Chúc mừng tân kỹ sư</button>
+        <span class="status-chip mono"><span class="status-dot"></span>STATUS: VERIFIED</span>
+      </div>
 
-      <div class="label" style="font-size:11px;color:var(--text-soft);">KHÁCH MỜI</div>
+      <div class="label" style="font-size:11px;color:var(--text-soft);">KÍNH MỜI</div>
       <div class="passenger" id="passengerName">Quý Khách</div>
       <div class="passenger-sub">Mình trân trọng mời bạn đến dự lễ tốt nghiệp của mình. Sự hiện diện của bạn sẽ là món quà ý nghĩa nhất trong ngày đặc biệt này.</div>
 
@@ -633,31 +946,67 @@
 
     <div class="pass-stub">
       <div class="barcode" id="barcode"></div>
-      <div class="stub-note">Vui lòng giữ thiệp và xác nhận tham dự bên dưới</div>
+      <div class="stub-note">
+        <div class="mono" style="color:var(--blue); font-size:12px; margin-bottom:3px;">$ rsvp --confirm</div>
+        <div>Xác nhận tham dự bên dưới ↓</div>
+      </div>
     </div>
   </section>
+  </div>
+
+  <div class="terminal reveal" id="terminalBlock">
+    <div class="terminal-bar">
+      <span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
+      <span class="terminal-title mono">khanh@cmc-university:~</span>
+    </div>
+    <div class="terminal-body mono" id="terminalBody"></div>
+    <div class="binary-strip mono"><span id="binaryTrack">01001011 01001000 01000001 01001110 01001000 · 01000011 01001110 01010100 01010100 · 01000111 01010010 01000001 01000100 01010101 01000001 01010100 01000101 · 01001011 01001000 01000001 01001110 01001000 · 01000011 01001110 01010100 01010100 · 01000111 01010010 01000001 01000100 01010101 01000001 01010100 01000101 · </span></div>
+  </div>
+
+  <div class="stats-grid reveal" id="statsGrid">
+    <div class="stat-card">
+      <div class="stat-num mono" data-target="50000" data-suffix="+">0</div>
+      <div class="stat-label">Dòng code</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num mono" data-target="3000" data-suffix="+">0</div>
+      <div class="stat-label">Lần hỏi ChatGPT</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num mono" data-target="4">0</div>
+      <div class="stat-label">Năm học</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num mono" data-target="1">0</div>
+      <div class="stat-label">Lần tốt nghiệp</div>
+    </div>
+  </div>
 
   <h2 class="section-title reveal">Thông tin sự kiện</h2>
   <div class="detail-list">
-    <div class="detail-row reveal" style="transition-delay:0s;">
+    <div class="detail-row reveal" style="transition-delay:0s; align-items:flex-start;">
       <div class="detail-icon">📅</div>
-      <div>
+      <div style="flex:1;">
         <div class="label">Thời gian</div>
-        <div class="val">abc</div>
+        <div class="detail-sub-grid">
+          <div><span class="mini-label">Ngày</span><span class="val" id="eventDate">abc</span></div>
+          <div><span class="mini-label">Giờ</span><span class="val" id="eventTime">abc</span></div>
+        </div>
       </div>
     </div>
-    <div class="detail-row reveal" style="transition-delay:0.1s;">
+    <div class="detail-row reveal" style="transition-delay:0.1s; align-items:flex-start;">
       <div class="detail-icon">📍</div>
-      <div>
+      <div style="flex:1;">
         <div class="label">Địa điểm</div>
-        <div class="val">abc</div>
+        <div class="val" id="eventVenue">abc</div>
+        <a href="#" id="mapsLink" class="maps-link mono" target="_blank" rel="noopener" style="display:none;">🗺️ Xem trên Google Maps →</a>
       </div>
     </div>
     <div class="detail-row reveal" style="transition-delay:0.2s;">
       <div class="detail-icon">🎓</div>
       <div>
         <div class="label">Ngành học</div>
-        <div class="val">Công nghệ Thông tin · CMC University</div>
+        <div class="val">Công nghệ Thông tin · Chuyên ngành An toàn Thông tin · CMC University</div>
       </div>
     </div>
   </div>
@@ -697,15 +1046,62 @@
       <button type="submit" class="submit-btn">Gửi xác nhận</button>
       <button type="button" class="secondary-btn" id="copyBtn">Sao chép lời nhắn để gửi qua Zalo/Messenger</button>
       <div class="rsvp-status" id="rsvpStatus"></div>
-      <p class="rsvp-note">Thông tin sẽ được lưu lại trên trang này. Nếu muốn chắc chắn Khánh nhận được, bạn có thể sao chép và gửi thêm qua tin nhắn.</p>
+      <div class="digital-ticket mono" id="digitalTicket"></div>
     </form>
   </section>
 
-  <footer>Được tạo với ♥ cho ngày tốt nghiệp của Nguyễn Quang Khánh</footer>
+  <footer>
+    <div>Được tạo với ♥ cho ngày tốt nghiệp của Nguyễn Quang Khánh</div>
+  </footer>
 </main>
 
 <script>
 (function () {
+  // ---- Secure access gate ----
+  const ACCESS_CODE = '1401';
+  const secureGate = document.getElementById('secureGate');
+  const accessInput = document.getElementById('accessCodeInput');
+  const accessMsg = document.getElementById('accessMsg');
+  const accessSubmit = document.getElementById('accessSubmit');
+  const securePanel = secureGate ? secureGate.querySelector('.secure-panel') : null;
+
+  const accessHint = document.getElementById('accessHint');
+  let wrongTries = 0;
+
+  function tryAccess() {
+    const val = (accessInput.value || '').trim();
+    if (val === ACCESS_CODE) {
+      accessMsg.textContent = 'ACCESS GRANTED ✓ Welcome, Guest.';
+      accessMsg.className = 'access-msg mono ok';
+      accessSubmit.disabled = true;
+      setTimeout(() => { secureGate.classList.add('gone'); }, 700);
+    } else {
+      wrongTries++;
+      accessMsg.textContent = 'ACCESS DENIED — Nice try 😄';
+      accessMsg.className = 'access-msg mono err';
+      if (wrongTries >= 1 && accessHint) {
+        accessHint.textContent = 'gợi ý: ngày tháng sinh nhật (1401 cho những ai không nhớ :Đ)';
+      }
+      securePanel.classList.remove('shake');
+      void securePanel.offsetWidth;
+      securePanel.classList.add('shake');
+      accessInput.value = '';
+      accessInput.focus();
+    }
+  }
+  if (accessSubmit) {
+    accessSubmit.addEventListener('click', tryAccess);
+    accessInput.addEventListener('keydown', (e) => { if (e.key === 'Enter') tryAccess(); });
+  }
+
+  // ---- Flash transition ----
+  const flashOverlay = document.getElementById('flashOverlay');
+  function triggerFlash() {
+    if (!flashOverlay) return;
+    flashOverlay.style.opacity = '1';
+    setTimeout(() => { flashOverlay.style.opacity = '0'; }, 140);
+  }
+
   // ---- Confetti / fireworks burst ----
   function spawnBurst(x, y, colors, count) {
     for (let i = 0; i < count; i++) {
@@ -804,6 +1200,99 @@
     barcode.innerHTML = html;
   }
 
+  // ---- Stats count-up ----
+  const statsGrid = document.getElementById('statsGrid');
+  function animateStats() {
+    const nums = statsGrid.querySelectorAll('.stat-num');
+    nums.forEach((el) => {
+      const target = parseInt(el.getAttribute('data-target'), 10) || 0;
+      const suffix = el.getAttribute('data-suffix') || '';
+      const duration = 1100;
+      const start = performance.now();
+      function tick(now) {
+        const p = Math.min((now - start) / duration, 1);
+        const eased = 1 - Math.pow(1 - p, 3);
+        const val = Math.round(target * eased);
+        el.textContent = val.toLocaleString('vi-VN') + (p >= 1 ? suffix : '');
+        if (p < 1) requestAnimationFrame(tick);
+      }
+      requestAnimationFrame(tick);
+    });
+  }
+  if (statsGrid && 'IntersectionObserver' in window) {
+    const statsIo = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          animateStats();
+          statsIo.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.4 });
+    statsIo.observe(statsGrid);
+  } else if (statsGrid) {
+    animateStats();
+  }
+
+  // ---- Terminal typing effect ----
+  const terminalBody = document.getElementById('terminalBody');
+  const terminalBlock = document.getElementById('terminalBlock');
+  const terminalScript = [
+    { text: '$ whoami', cls: 'prompt-line' },
+    { text: '> Nguyễn Quang Khánh — sắp trở thành Kỹ Sư CNTT - chuyên ngành An toàn Thông tin', cls: 'out-line' },
+    { text: '$ git log --oneline --since="4 years ago"', cls: 'prompt-line' },
+    { text: '> "debug cuộc đời, build tương lai" — 4 năm không revert 😄', cls: 'out-line' },
+    { text: '$ sudo graduate --from CMC', cls: 'prompt-line' },
+    { text: '[████████████████████] 100% — STATUS: GRADUATED 🎓', cls: 'out-line' },
+    { text: '$ echo "Cảm ơn vì đã luôn sát cánh và đồng hành cùng tôi trong quãng đường vừa qua"', cls: 'prompt-line' },
+    { text: '> Cảm ơn vì đã luôn đồng hành cùng mình 💙', cls: 'out-line' },
+    { text: '> LOVE YOU ALL 💕', cls: 'out-line' }
+  ];
+  let terminalStarted = false;
+  function typeTerminal() {
+    if (terminalStarted || !terminalBody) return;
+    terminalStarted = true;
+    let lineIndex = 0;
+    let charIndex = 0;
+    let currentP = null;
+    function step() {
+      if (lineIndex >= terminalScript.length) {
+        const cursor = document.createElement('span');
+        cursor.className = 'terminal-cursor';
+        terminalBody.appendChild(cursor);
+        return;
+      }
+      const line = terminalScript[lineIndex];
+      if (charIndex === 0) {
+        currentP = document.createElement('div');
+        currentP.className = line.cls;
+        terminalBody.appendChild(currentP);
+      }
+      currentP.textContent = line.text.slice(0, charIndex + 1);
+      charIndex++;
+      if (charIndex <= line.text.length) {
+        setTimeout(step, line.cls === 'out-line' ? 14 : 26);
+      } else {
+        lineIndex++;
+        charIndex = 0;
+        setTimeout(step, 260);
+      }
+    }
+    step();
+  }
+  if (terminalBlock && 'IntersectionObserver' in window) {
+    const termIo = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          typeTerminal();
+          termIo.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.3 });
+    termIo.observe(terminalBlock);
+  } else if (terminalBlock) {
+    typeTerminal();
+  }
+
   // ---- Floating particles in hero ----
   const particleLayer = document.getElementById('particles');
   if (particleLayer) {
@@ -850,17 +1339,15 @@
     if (opened) return;
     opened = true;
     envelope.classList.add('open');
-    burstConfetti();
+    fireworks();
     setTimeout(() => {
-      stage.classList.add('gone');
-      setTimeout(() => { stage.style.display = 'none'; }, 650);
+      triggerFlash();
+      stage.style.display = 'none';
       content.style.display = 'block';
       requestAnimationFrame(() => {
         content.classList.add('show');
+        window.scrollTo({ top: 0, behavior: 'auto' });
       });
-      setTimeout(() => {
-        content.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      }, 100);
     }, 650);
   }
   envelope.addEventListener('click', openInvite);
@@ -969,6 +1456,17 @@
     } catch (err) {
       status.textContent = 'Đã ghi nhận trên trình duyệt của bạn. Hãy sao chép lời nhắn để gửi thêm qua Zalo/Messenger cho chắc chắn nhé.';
     }
+
+    if (attending === 'yes') {
+      const ticket = document.getElementById('digitalTicket');
+      const tid = 'CMC-2026-' + Math.floor(1000 + Math.random() * 9000);
+      ticket.innerHTML =
+        '<div class="tick">✓ RSVP CONFIRMED</div>' +
+        '<div>Welcome to Khánh\'s graduation, ' + name + '</div>' +
+        '<div class="tid">TICKET ID: ' + tid + '</div>' +
+        '<div class="sub">Hẹn gặp bạn tại buổi lễ! 🎓</div>';
+      ticket.classList.add('show');
+    }
   });
 
   // ---- Copy message fallback ----
@@ -989,6 +1487,26 @@
       status.classList.add('show');
     }
   });
+  // ---- Share button ----
+  const shareBtn = document.getElementById('shareBtn');
+  if (shareBtn) {
+    shareBtn.addEventListener('click', async () => {
+      const shareData = {
+        title: 'Thiệp mời Lễ Tốt Nghiệp · Nguyễn Quang Khánh',
+        text: 'Mình trân trọng mời bạn đến dự lễ tốt nghiệp của mình!',
+        url: window.location.href
+      };
+      try {
+        if (navigator.share) {
+          await navigator.share(shareData);
+        } else {
+          await navigator.clipboard.writeText(window.location.href);
+          shareBtn.textContent = 'Đã sao chép link!';
+          setTimeout(() => { shareBtn.textContent = '🔗 Chia sẻ thiệp mời'; }, 2000);
+        }
+      } catch (e) {}
+    });
+  }
 })();
 </script>
 </body>
