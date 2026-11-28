@@ -90,6 +90,24 @@
   }
   .secure-head { color: #fff; font-size: 15px; letter-spacing: 0.04em; margin-bottom: 8px; }
   .secure-sub { color: var(--cyan); font-size: 11px; letter-spacing: 0.03em; margin-bottom: 18px; }
+  .access-otp {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+  }
+  .otp-box {
+    width: 50px;
+    height: 56px;
+    text-align: center;
+    font-size: 22px;
+    border: none;
+    border-bottom: 2px solid rgba(255,255,255,0.45);
+    background: rgba(255,255,255,0.06);
+    color: #fff;
+    border-radius: 8px 8px 0 0;
+  }
+  .otp-box:focus { outline: none; border-bottom-color: var(--cyan); background: rgba(255,255,255,0.1); }
+
   .access-input {
     width: 100%;
     text-align: center;
@@ -313,12 +331,29 @@
     height: 24px;
     pointer-events: none;
   }
-  .framed .corner.tl { top: 0; left: 0; border-top: 2px solid #fff; border-left: 2px solid #fff; border-radius: 6px 0 0 0; filter: drop-shadow(0 0 4px rgba(15,111,221,0.55)); }
-  .framed .corner.tr { top: 0; right: 0; border-top: 2px solid #fff; border-right: 2px solid #fff; border-radius: 0 6px 0 0; filter: drop-shadow(0 0 4px rgba(15,111,221,0.55)); }
-  .framed .corner.bl { bottom: 0; left: 0; border-bottom: 2px solid #fff; border-left: 2px solid #fff; border-radius: 0 0 0 6px; filter: drop-shadow(0 0 4px rgba(15,111,221,0.55)); }
-  .framed .corner.br { bottom: 0; right: 0; border-bottom: 2px solid #fff; border-right: 2px solid #fff; border-radius: 0 0 6px 0; filter: drop-shadow(0 0 4px rgba(15,111,221,0.55)); }
+  .framed .corner.tl { top: 0; left: 0; border-top: 2px solid var(--blue-2); border-left: 2px solid var(--blue-2); border-radius: 6px 0 0 0; filter: drop-shadow(0 0 3px rgba(46,155,255,0.4)); }
+  .framed .corner.tr { top: 0; right: 0; border-top: 2px solid var(--blue-2); border-right: 2px solid var(--blue-2); border-radius: 0 6px 0 0; filter: drop-shadow(0 0 3px rgba(46,155,255,0.4)); }
+  .framed .corner.bl { bottom: 0; left: 0; border-bottom: 2px solid var(--blue-2); border-left: 2px solid var(--blue-2); border-radius: 0 0 0 6px; filter: drop-shadow(0 0 3px rgba(46,155,255,0.4)); }
+  .framed .corner.br { bottom: 0; right: 0; border-bottom: 2px solid var(--blue-2); border-right: 2px solid var(--blue-2); border-radius: 0 0 6px 0; filter: drop-shadow(0 0 3px rgba(46,155,255,0.4)); }
   .framed.on-dark .corner.tl, .framed.on-dark .corner.tr,
-  .framed.on-dark .corner.bl, .framed.on-dark .corner.br { filter: drop-shadow(0 0 6px rgba(255,255,255,0.65)); }
+  .framed.on-dark .corner.bl, .framed.on-dark .corner.br { filter: drop-shadow(0 0 4px rgba(255,255,255,0.4)); }
+
+  .hud-dot {
+    position: absolute;
+    width: 6px; height: 6px;
+    margin: -3px;
+    border-radius: 50%;
+    background: var(--blue-2);
+    box-shadow: 0 0 5px 1px rgba(46,155,255,0.55);
+    pointer-events: none;
+  }
+  @keyframes hud-dot-move {
+    0%   { left: 0%;   top: 0%; }
+    25%  { left: 100%; top: 0%; }
+    50%  { left: 100%; top: 100%; }
+    75%  { left: 0%;   top: 100%; }
+    100% { left: 0%;   top: 0%; }
+  }
 
   .ascii-frame {
     border: 1px solid var(--blue);
@@ -375,25 +410,12 @@
   .pass-top {
     position: relative;
     overflow: hidden;
-    background: linear-gradient(120deg, var(--navy), var(--blue));
+    background: var(--navy);
     color: #fff;
     padding: 18px 22px;
     display: flex;
     align-items: center;
     justify-content: space-between;
-  }
-  .pass-top::after {
-    content: '';
-    position: absolute;
-    top: 0; left: -60%;
-    width: 55%; height: 100%;
-    background: linear-gradient(100deg, transparent, rgba(255,255,255,0.35), transparent);
-    animation: shimmer-sweep 4.5s ease-in-out infinite;
-  }
-  @keyframes shimmer-sweep {
-    0% { left: -60%; }
-    40% { left: 130%; }
-    100% { left: 130%; }
   }
   .pass-top .brand { font-size: 13px; letter-spacing: 0.03em; opacity: 0.9; }
   .pass-top .code { font-size: 13px; opacity: 0.8; }
@@ -452,7 +474,6 @@
     width: 7px; height: 7px;
     border-radius: 50%;
     background: #22C55E;
-    animation: status-pulse 2s infinite;
   }
   @keyframes status-pulse {
     0% { box-shadow: 0 0 0 0 rgba(34,197,94,0.5); }
@@ -461,13 +482,14 @@
   }
 
   .content.show #passengerName {
-    animation: glitch-in 0.6s steps(2, end) 0.35s both;
   }
   @keyframes glitch-in {
-    0% { text-shadow: 2px 0 #FF3D71, -2px 0 #2E9BFF; transform: translateX(-2px); }
-    25% { text-shadow: -2px 0 #FF3D71, 2px 0 #2E9BFF; transform: translateX(2px); }
-    50% { text-shadow: 2px 0 #FF3D71, -2px 0 #2E9BFF; transform: translateX(-1px); }
-    75% { text-shadow: -1px 0 #FF3D71, 1px 0 #2E9BFF; transform: translateX(1px); }
+    0% { text-shadow: none; transform: translateX(0); }
+    2% { text-shadow: 2px 0 #FF3D71, -2px 0 #2E9BFF; transform: translateX(-2px); }
+    4% { text-shadow: -2px 0 #FF3D71, 2px 0 #2E9BFF; transform: translateX(2px); }
+    6% { text-shadow: 2px 0 #FF3D71, -2px 0 #2E9BFF; transform: translateX(-1px); }
+    8% { text-shadow: -1px 0 #FF3D71, 1px 0 #2E9BFF; transform: translateX(1px); }
+    10% { text-shadow: none; transform: translateX(0); }
     100% { text-shadow: none; transform: translateX(0); }
   }
 
@@ -482,7 +504,6 @@
     padding: 6px 12px;
     border-radius: 999px;
     margin-bottom: 6px;
-    animation: badge-glow 2.6s ease-in-out infinite;
     cursor: pointer;
     border: none;
     transition: transform 0.15s ease;
@@ -496,7 +517,6 @@
     width: 9px; height: 9px;
     border-radius: 50%;
     background: var(--blue);
-    animation: ping-dot 1.8s ease-out infinite;
   }
   @keyframes ping-dot {
     0% { box-shadow: 0 0 0 0 rgba(15,111,221,0.55); }
@@ -579,6 +599,7 @@
     margin-bottom: 2px;
   }
   .detail-sub-grid .val { font-size: 14px; }
+  .maps-addr { font-size: 12.5px; color: var(--text-soft); margin-top: 2px; }
   .maps-link {
     display: inline-flex;
     align-items: center;
@@ -771,7 +792,6 @@
   }
   .binary-strip span {
     display: inline-block;
-    animation: binary-scroll 22s linear infinite;
   }
   @keyframes binary-scroll {
     from { transform: translateX(0); }
@@ -831,17 +851,6 @@
 <body>
 <div class="flash-overlay" id="flashOverlay" aria-hidden="true"></div>
 
-<div class="secure-gate" id="secureGate">
-  <div class="secure-panel">
-    <div class="secure-head mono">🔒 SECURE INVITATION</div>
-    <div class="secure-sub mono">NHẬP MÃ TRUY CẬP ĐỂ MỞ THIỆP</div>
-    <input id="accessCodeInput" class="access-input mono" maxlength="8" inputmode="numeric" placeholder="_ _ _ _" autocomplete="off">
-    <button type="button" id="accessSubmit" class="submit-btn" style="margin-top:16px;">AUTHENTICATE</button>
-    <div id="accessMsg" class="access-msg mono"></div>
-    <div class="access-hint mono" id="accessHint">hãy thử nhập trước đã 😄</div>
-  </div>
-</div>
-
 <div class="stage" id="stage">
   <div class="grid-dots"></div>
   <div class="circuit-globe" aria-hidden="true">
@@ -895,13 +904,15 @@
 <main class="content" id="content">
 
   <div class="framed ascii-frame">
-    <span class="frame-label frame-label-top mono">CMC.IT // 2026</span>
+    <span class="frame-label frame-label-top mono">INVITATION // 2026</span>
     <span class="frame-label frame-label-bottom mono">SYSTEM: ONLINE</span>
-    <span class="scan-line"></span>
     <section class="pass reveal">
-    <div class="pass-top">
-      <span class="brand mono" style="position:relative;z-index:1;">BOARDING PASS · GRADUATION</span>
-      <span class="code mono" style="position:relative;z-index:1;">CMC·IT·2026</span>
+    <div class="pass-top" style="flex-direction:column; align-items:flex-start; gap:3px;">
+      <div style="display:flex; width:100%; justify-content:space-between; align-items:center;">
+        <span class="brand mono" style="position:relative;z-index:1;">BOARDING PASS · GRADUATION</span>
+        <span class="code mono" style="position:relative;z-index:1;">CMC·IT·2026</span>
+      </div>
+      <span class="mono" style="position:relative;z-index:1;font-size:10px;opacity:0.75;letter-spacing:0.05em;">FINAL BOARDING // 2026</span>
     </div>
     <div class="pass-main">
       <div class="pass-route">
@@ -913,7 +924,7 @@
         <div class="route-point" style="text-align:right;">
           <div class="label">ĐẾN</div>
           <div class="val">Kỹ Sư CNTT</div>
-          <div class="mini-label" style="margin-top:2px;">Chuyên ngành: An toàn Thông tin</div>
+          <div class="mini-label" style="margin-top:2px;">AN TOÀN THÔNG TIN</div>
         </div>
       </div>
 
@@ -922,22 +933,22 @@
         <span class="status-chip mono"><span class="status-dot"></span>STATUS: VERIFIED</span>
       </div>
 
-      <div class="label" style="font-size:11px;color:var(--text-soft);">KÍNH MỜI</div>
-      <div class="passenger" id="passengerName">Quý Khách</div>
+      <div class="label" style="font-size:11px;color:var(--text-soft);">INVITATION // 2026</div>
+      <div class="passenger" id="passengerName">KÍNH MỜI</div>
       <div class="passenger-sub">Mình trân trọng mời bạn đến dự lễ tốt nghiệp của mình. Sự hiện diện của bạn sẽ là món quà ý nghĩa nhất trong ngày đặc biệt này.</div>
 
       <div class="field-grid">
         <div class="field">
-          <div class="label">NGÀY</div>
-          <div class="val" id="fDate">abc</div>
+          <div class="label">GATE</div>
+          <div class="val">GRAD-26</div>
         </div>
         <div class="field">
-          <div class="label">GIỜ</div>
-          <div class="val" id="fTime">abc</div>
+          <div class="label">FLIGHT</div>
+          <div class="val">CMC-IT</div>
         </div>
         <div class="field">
-          <div class="label">ĐỊA ĐIỂM</div>
-          <div class="val" id="fVenue">abc</div>
+          <div class="label">DESTINATION</div>
+          <div class="val">FUTURE</div>
         </div>
       </div>
     </div>
@@ -989,8 +1000,8 @@
       <div style="flex:1;">
         <div class="label">Thời gian</div>
         <div class="detail-sub-grid">
-          <div><span class="mini-label">Ngày</span><span class="val" id="eventDate">abc</span></div>
-          <div><span class="mini-label">Giờ</span><span class="val" id="eventTime">abc</span></div>
+          <div><span class="mini-label">Ngày</span><span class="val" id="eventDate">Chủ Nhật, 13/12/2026</span></div>
+          <div><span class="mini-label">Giờ</span><span class="val" id="eventTime">11:30</span></div>
         </div>
       </div>
     </div>
@@ -998,8 +1009,9 @@
       <div class="detail-icon">📍</div>
       <div style="flex:1;">
         <div class="label">Địa điểm</div>
-        <div class="val" id="eventVenue">abc</div>
-        <a href="#" id="mapsLink" class="maps-link mono" target="_blank" rel="noopener" style="display:none;">🗺️ Xem trên Google Maps →</a>
+        <div class="val" id="eventVenue">Trung tâm Hội nghị Quốc gia</div>
+        <div class="maps-addr">57 Phạm Hùng, Mễ Trì, Nam Từ Liêm, Hà Nội</div>
+        <a href="https://www.google.com/maps/search/?api=1&query=Trung+t%C3%A2m+H%E1%BB%99i+ngh%E1%BB%8B+Qu%E1%BB%91c+gia%2C+57+Ph%E1%BA%A1m+H%C3%B9ng%2C+M%E1%BB%85+Tr%C3%AC%2C+Nam+T%E1%BB%AB+Li%C3%AAm%2C+H%C3%A0+N%E1%BB%99i" id="mapsLink" class="maps-link mono" target="_blank" rel="noopener">🗺️ Xem trên Google Maps →</a>
       </div>
     </div>
     <div class="detail-row reveal" style="transition-delay:0.2s;">
@@ -1013,7 +1025,7 @@
 
   <section class="rsvp reveal">
     <h2 class="section-title" style="margin-top:0;">Xác nhận tham dự</h2>
-    <p class="lead">Hãy cho Khánh biết bạn có thể đến chung vui không nhé.</p>
+    <p class="lead">Hãy xác nhận cho mình biết bạn có thể đến chung vui không nhé!!</p>
 
     <form id="rsvpForm">
       <div class="form-row">
@@ -1051,49 +1063,11 @@
   </section>
 
   <footer>
-    <div>Được tạo với ♥ cho ngày tốt nghiệp của Nguyễn Quang Khánh</div>
   </footer>
 </main>
 
 <script>
 (function () {
-  // ---- Secure access gate ----
-  const ACCESS_CODE = '1401';
-  const secureGate = document.getElementById('secureGate');
-  const accessInput = document.getElementById('accessCodeInput');
-  const accessMsg = document.getElementById('accessMsg');
-  const accessSubmit = document.getElementById('accessSubmit');
-  const securePanel = secureGate ? secureGate.querySelector('.secure-panel') : null;
-
-  const accessHint = document.getElementById('accessHint');
-  let wrongTries = 0;
-
-  function tryAccess() {
-    const val = (accessInput.value || '').trim();
-    if (val === ACCESS_CODE) {
-      accessMsg.textContent = 'ACCESS GRANTED ✓ Welcome, Guest.';
-      accessMsg.className = 'access-msg mono ok';
-      accessSubmit.disabled = true;
-      setTimeout(() => { secureGate.classList.add('gone'); }, 700);
-    } else {
-      wrongTries++;
-      accessMsg.textContent = 'ACCESS DENIED — Nice try 😄';
-      accessMsg.className = 'access-msg mono err';
-      if (wrongTries >= 1 && accessHint) {
-        accessHint.textContent = 'gợi ý: ngày tháng sinh nhật (1401 cho những ai không nhớ :Đ)';
-      }
-      securePanel.classList.remove('shake');
-      void securePanel.offsetWidth;
-      securePanel.classList.add('shake');
-      accessInput.value = '';
-      accessInput.focus();
-    }
-  }
-  if (accessSubmit) {
-    accessSubmit.addEventListener('click', tryAccess);
-    accessInput.addEventListener('keydown', (e) => { if (e.key === 'Enter') tryAccess(); });
-  }
-
   // ---- Flash transition ----
   const flashOverlay = document.getElementById('flashOverlay');
   function triggerFlash() {
@@ -1163,22 +1137,6 @@
     });
   }
 
-  // ---- Boarding pass tilt (pointer-fine devices only) ----
-  const passCard = document.querySelector('.pass');
-  if (passCard && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
-    passCard.addEventListener('mousemove', (e) => {
-      const rect = passCard.getBoundingClientRect();
-      const px = (e.clientX - rect.left) / rect.width - 0.5;
-      const py = (e.clientY - rect.top) / rect.height - 0.5;
-      passCard.style.transition = 'transform 0.05s linear';
-      passCard.style.transform = `perspective(900px) rotateY(${px * 7}deg) rotateX(${-py * 7}deg) scale(1.01)`;
-    });
-    passCard.addEventListener('mouseleave', () => {
-      passCard.style.transition = 'transform 0.5s ease';
-      passCard.style.transform = '';
-    });
-  }
-
   // ---- Guest name from URL (?guest=) ----
   const params = new URLSearchParams(window.location.search);
   const guestParam = params.get('guest');
@@ -1238,14 +1196,16 @@
   const terminalBlock = document.getElementById('terminalBlock');
   const terminalScript = [
     { text: '$ whoami', cls: 'prompt-line' },
-    { text: '> Nguyễn Quang Khánh — sắp trở thành Kỹ Sư CNTT - chuyên ngành An toàn Thông tin', cls: 'out-line' },
+    { text: '> Nguyễn Quang Khánh', cls: 'out-line' },
+    { text: '> Kỹ Sư CNTT — An toàn Thông tin', cls: 'out-line' },
     { text: '$ git log --oneline --since="4 years ago"', cls: 'prompt-line' },
     { text: '> "debug cuộc đời, build tương lai" — 4 năm không revert 😄', cls: 'out-line' },
     { text: '$ sudo graduate --from CMC', cls: 'prompt-line' },
     { text: '[████████████████████] 100% — STATUS: GRADUATED 🎓', cls: 'out-line' },
-    { text: '$ echo "Cảm ơn vì đã luôn sát cánh và đồng hành cùng tôi trong quãng đường vừa qua"', cls: 'prompt-line' },
-    { text: '> Cảm ơn vì đã luôn đồng hành cùng mình 💙', cls: 'out-line' },
-    { text: '> LOVE YOU ALL 💕', cls: 'out-line' }
+    { text: '$ echo "Thank you"', cls: 'prompt-line' },
+    { text: '> Cảm ơn vì đã luôn đồng hành cùng mình trong quãng đường qua 💙', cls: 'out-line' },
+    { text: '> LOVE YOU ALL 💕', cls: 'out-line' },
+    { text: '> SEE YOU AT THE GRADUATION CEREMONY', cls: 'out-line' }
   ];
   let terminalStarted = false;
   function typeTerminal() {
@@ -1422,6 +1382,10 @@
   }
 
   // ---- Submit ----
+  // Dán link Formspree vào đây, ví dụ: 'https://formspree.io/f/xxxxxxxx'
+  const FORMSPREE_URL = '';
+  function escapeHtml(t) { return t.replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+
   const form = document.getElementById('rsvpForm');
   const status = document.getElementById('rsvpStatus');
 
@@ -1444,25 +1408,44 @@
     status.textContent = 'Đang lưu xác nhận...';
     status.classList.add('show');
 
+    const fallbackMsg = 'Đã ghi nhận trên trình duyệt của bạn. Hãy sao chép lời nhắn để gửi thêm qua Zalo/Messenger cho chắc chắn nhé.';
+    let sent = false;
+
+    // 1) Gửi email thông báo cho chủ thiệp qua Formspree (điền link ở FORMSPREE_URL)
+    if (FORMSPREE_URL) {
+      try {
+        const res = await fetch(FORMSPREE_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+          body: JSON.stringify({
+            'Họ tên': name,
+            'Tham dự': attending === 'yes' ? 'Có' : 'Không',
+            'Số người đi cùng': attending === 'yes' ? count : 0,
+            'Lời nhắn': message || '(không có)'
+          })
+        });
+        sent = res.ok;
+      } catch (err) { sent = false; }
+    }
+
+    // 2) Lưu thêm vào bộ nhớ chung khi xem trong claude.ai (không có tác dụng trên GitHub Pages)
     try {
       const db = await getDb();
       if (db) {
         const id = 'r' + Date.now() + Math.random().toString(36).slice(2, 7);
         await db.doc('rsvps/' + id).set(data);
-        status.textContent = 'Đã lưu xác nhận. Cảm ơn bạn!';
-      } else {
-        status.textContent = 'Đã ghi nhận trên trình duyệt của bạn. Hãy sao chép lời nhắn để gửi thêm qua Zalo/Messenger cho chắc chắn nhé.';
+        sent = true;
       }
-    } catch (err) {
-      status.textContent = 'Đã ghi nhận trên trình duyệt của bạn. Hãy sao chép lời nhắn để gửi thêm qua Zalo/Messenger cho chắc chắn nhé.';
-    }
+    } catch (err) {}
+
+    status.textContent = sent ? 'Đã gửi xác nhận. Cảm ơn bạn!' : fallbackMsg;
 
     if (attending === 'yes') {
       const ticket = document.getElementById('digitalTicket');
       const tid = 'CMC-2026-' + Math.floor(1000 + Math.random() * 9000);
       ticket.innerHTML =
         '<div class="tick">✓ RSVP CONFIRMED</div>' +
-        '<div>Welcome to Khánh\'s graduation, ' + name + '</div>' +
+        '<div>Welcome to Khánh\'s graduation, ' + escapeHtml(name) + '</div>' +
         '<div class="tid">TICKET ID: ' + tid + '</div>' +
         '<div class="sub">Hẹn gặp bạn tại buổi lễ! 🎓</div>';
       ticket.classList.add('show');
