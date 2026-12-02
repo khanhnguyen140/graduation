@@ -4,6 +4,20 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Thiệp mời Lễ Tốt Nghiệp · Nguyễn Quang Khánh</title>
+<meta name="description" content="11:30, Chủ Nhật 13/12/2026 · Trung tâm Hội nghị Quốc gia. Bấm để mở thiệp và xác nhận tham dự.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="vi_VN">
+<meta property="og:site_name" content="Thiệp mời tốt nghiệp">
+<meta property="og:title" content="Thiệp mời Lễ Tốt Nghiệp · Nguyễn Quang Khánh">
+<meta property="og:description" content="11:30, Chủ Nhật 13/12/2026 · Trung tâm Hội nghị Quốc gia. Bấm để mở thiệp và xác nhận tham dự.">
+<meta property="og:url" content="https://khanhnguyen140.github.io/graduation/">
+<meta property="og:image" content="https://khanhnguyen140.github.io/graduation/preview.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Thiệp mời Lễ Tốt Nghiệp · Nguyễn Quang Khánh">
+<meta name="twitter:description" content="11:30, Chủ Nhật 13/12/2026 · Trung tâm Hội nghị Quốc gia. Bấm để mở thiệp và xác nhận tham dự.">
+<meta name="twitter:image" content="https://khanhnguyen140.github.io/graduation/preview.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
@@ -126,6 +140,39 @@
   .access-hint { color: rgba(255,255,255,0.35); font-size: 10px; margin-top: 14px; }
   .secure-panel.shake { animation: shake-x 0.4s; }
   @keyframes shake-x { 20%,60% { transform: translateX(-8px); } 40%,80% { transform: translateX(8px); } }
+
+  /* Decor hai bên (chỉ màn hình rộng) */
+  .side-deco { display: none; }
+  @media (min-width: 1000px) {
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(45% 90% at 0% 45%, rgba(30,111,221,0.55), transparent 72%),
+        radial-gradient(45% 90% at 100% 55%, rgba(46,155,255,0.50), transparent 72%),
+        radial-gradient(rgba(127,196,255,0.22) 1px, transparent 1px);
+      background-size: auto, auto, 26px 26px;
+    }
+    .side-deco {
+      display: block;
+      position: fixed;
+      top: 50%;
+      width: 520px; height: 520px;
+      z-index: 0;
+      pointer-events: none;
+      opacity: 0.45;
+    }
+    .side-deco.left { left: -260px; transform: translateY(-50%); }
+    .side-deco.right { right: -260px; transform: translateY(-50%); }
+    .side-deco svg { width: 100%; height: 100%; }
+    .side-deco .trace { fill: none; stroke: rgba(127,196,255,0.7); stroke-width: 1.2; }
+    .side-deco .node { fill: rgba(190,225,255,0.9); }
+    .content { position: relative; z-index: 1; }
+    .stage { z-index: 2; }
+  }
 
   .stage {
     position: relative;
@@ -601,16 +648,32 @@
   .detail-sub-grid .val { font-size: 14px; }
   .maps-addr { font-size: 12.5px; color: var(--text-soft); margin-top: 2px; }
   .maps-link {
-    display: inline-flex;
+    display: flex;
     align-items: center;
-    gap: 4px;
-    margin-top: 8px;
-    font-size: 12.5px;
-    color: var(--blue);
+    justify-content: space-between;
+    gap: 10px;
+    margin-top: 12px;
+    padding: 12px 16px;
+    background: var(--blue);
+    color: #fff;
+    font-size: 13.5px;
+    font-weight: 600;
     text-decoration: none;
-    border-bottom: 1px dashed var(--blue);
-    padding-bottom: 1px;
+    border-radius: 12px;
+    box-shadow: 0 6px 16px rgba(15,111,221,0.35);
+    transition: transform 0.15s ease, background 0.15s ease;
   }
+  .maps-link:hover { background: var(--blue-2); }
+  .maps-link:active { transform: scale(0.98); }
+  .maps-link .go {
+    flex: 0 0 auto;
+    width: 26px; height: 26px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.22);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px;
+  }
+  .maps-note { font-size: 11px; color: var(--text-soft); margin-top: 6px; }
 
   .section-title {
     font-size: 20px;
@@ -851,6 +914,37 @@
 <body>
 <div class="flash-overlay" id="flashOverlay" aria-hidden="true"></div>
 
+<div class="side-deco left"><svg viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <circle class="trace" cx="200" cy="200" r="170"/>
+      <circle class="trace" cx="200" cy="200" r="125" opacity="0.7"/>
+      <circle class="trace" cx="200" cy="200" r="80" opacity="0.5"/>
+      <path class="trace" d="M30 140 L110 140 L140 110 L140 40"/>
+      <path class="trace" d="M370 150 L290 150 L260 180 L260 250 L310 300"/>
+      <path class="trace" d="M60 320 L130 320 L160 290 L240 290 L270 320 L350 320"/>
+      <path class="trace" d="M200 20 L200 80 L235 115 L235 170"/>
+      <path class="trace" d="M20 250 L90 250 L90 205 L55 170"/>
+      <circle class="node" cx="110" cy="140" r="4"/><circle class="node" cx="140" cy="40" r="4"/>
+      <circle class="node" cx="290" cy="150" r="4"/><circle class="node" cx="310" cy="300" r="4"/>
+      <circle class="node" cx="130" cy="320" r="4"/><circle class="node" cx="350" cy="320" r="4"/>
+      <circle class="node" cx="200" cy="20" r="4"/><circle class="node" cx="235" cy="170" r="4"/>
+      <circle class="node" cx="20" cy="250" r="4"/><circle class="node" cx="55" cy="170" r="4"/>
+    </svg></div>
+<div class="side-deco right"><svg viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <circle class="trace" cx="200" cy="200" r="170"/>
+      <circle class="trace" cx="200" cy="200" r="125" opacity="0.7"/>
+      <circle class="trace" cx="200" cy="200" r="80" opacity="0.5"/>
+      <path class="trace" d="M30 140 L110 140 L140 110 L140 40"/>
+      <path class="trace" d="M370 150 L290 150 L260 180 L260 250 L310 300"/>
+      <path class="trace" d="M60 320 L130 320 L160 290 L240 290 L270 320 L350 320"/>
+      <path class="trace" d="M200 20 L200 80 L235 115 L235 170"/>
+      <path class="trace" d="M20 250 L90 250 L90 205 L55 170"/>
+      <circle class="node" cx="110" cy="140" r="4"/><circle class="node" cx="140" cy="40" r="4"/>
+      <circle class="node" cx="290" cy="150" r="4"/><circle class="node" cx="310" cy="300" r="4"/>
+      <circle class="node" cx="130" cy="320" r="4"/><circle class="node" cx="350" cy="320" r="4"/>
+      <circle class="node" cx="200" cy="20" r="4"/><circle class="node" cx="235" cy="170" r="4"/>
+      <circle class="node" cx="20" cy="250" r="4"/><circle class="node" cx="55" cy="170" r="4"/>
+    </svg></div>
+
 <div class="stage" id="stage">
   <div class="grid-dots"></div>
   <div class="circuit-globe" aria-hidden="true">
@@ -1011,7 +1105,8 @@
         <div class="label">Địa điểm</div>
         <div class="val" id="eventVenue">Trung tâm Hội nghị Quốc gia</div>
         <div class="maps-addr">57 Phạm Hùng, Mễ Trì, Nam Từ Liêm, Hà Nội</div>
-        <a href="https://www.google.com/maps/search/?api=1&query=Trung+t%C3%A2m+H%E1%BB%99i+ngh%E1%BB%8B+Qu%E1%BB%91c+gia%2C+57+Ph%E1%BA%A1m+H%C3%B9ng%2C+M%E1%BB%85+Tr%C3%AC%2C+Nam+T%E1%BB%AB+Li%C3%AAm%2C+H%C3%A0+N%E1%BB%99i" id="mapsLink" class="maps-link mono" target="_blank" rel="noopener">🗺️ Xem trên Google Maps →</a>
+        <a href="https://www.google.com/maps/search/?api=1&query=Trung+t%C3%A2m+H%E1%BB%99i+ngh%E1%BB%8B+Qu%E1%BB%91c+gia%2C+57+Ph%E1%BA%A1m+H%C3%B9ng%2C+M%E1%BB%85+Tr%C3%AC%2C+Nam+T%E1%BB%AB+Li%C3%AAm%2C+H%C3%A0+N%E1%BB%99i" id="mapsLink" class="maps-link" target="_blank" rel="noopener"><span>📍 Mở Google Maps để xem đường đi</span><span class="go">↗</span></a>
+        <div class="maps-note">Bấm nút xanh để mở bản đồ và chỉ đường</div>
       </div>
     </div>
     <div class="detail-row reveal" style="transition-delay:0.2s;">
@@ -1383,7 +1478,7 @@
 
   // ---- Submit ----
   // Dán link Formspree vào đây, ví dụ: 'https://formspree.io/f/xxxxxxxx'
-  const FORMSPREE_URL = 'https://formspree.io/f/meagwloo';
+  const FORMSPREE_URL = '';
   function escapeHtml(t) { return t.replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
 
   const form = document.getElementById('rsvpForm');
